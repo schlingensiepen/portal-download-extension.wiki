@@ -12,7 +12,8 @@
 8. [Privacy in short](User-Manual#8-privacy-in-short)
 9. [Helping](User-Manual#9-helping)
 10. [Troubleshooting and FAQ](User-Manual#10-troubleshooting-and-faq)
-11. [Taking part](User-Manual#taking-part)
+
+[Taking part](User-Manual#taking-part)
 
 **Deutsch: [[Benutzerhandbuch]]**
 
@@ -26,7 +27,8 @@
 8. [Datenschutz in Kürze](Benutzerhandbuch#8-datenschutz-in-kürze)
 9. [Mithelfen](Benutzerhandbuch#9-mithelfen)
 10. [Fehlersuche und Fragen](Benutzerhandbuch#10-fehlersuche-und-fragen)
-11. [Mitmachen](Benutzerhandbuch#mitmachen)
+
+[Mitmachen](Benutzerhandbuch#mitmachen)
 
 ---
 

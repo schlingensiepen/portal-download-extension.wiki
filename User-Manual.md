@@ -14,7 +14,8 @@ This manual describes version 1.1.0 of the browser extension. Deutsch: [[Benutze
 8. [Privacy in short](#8-privacy-in-short)
 9. [Helping](#9-helping)
 10. [Troubleshooting and FAQ](#10-troubleshooting-and-faq)
-11. [Taking part](#taking-part)
+
+[Taking part](#taking-part)
 
 ## 1. Why this exists
 
@@ -33,7 +34,7 @@ The extension shows your due portal downloads in one list in the browser's side 
 - The extension finds the documents in the portal page and downloads them one after the other.
 - You close the run as succeeded or failed. The next due date follows from that.
 
-It never logs in for you and never fills in a form. It works only when you click.
+It never logs in or types for you; in the portal page it only clicks the download buttons you ticked. It works only when you click.
 
 Three words come up again and again:
 
@@ -53,19 +54,21 @@ The extension is for Chrome and Edge 121 or newer, and Firefox 140 or newer. The
 
 ### Firefox
 
-Install it from [addons.mozilla.org](https://addons.mozilla.org/). Search for *Portal-Download* there. It appears there once Mozilla has reviewed it.
+Install it from its page on addons.mozilla.org: <https://addons.mozilla.org/firefox/addon/0ddcaa2ae78346fdb5cc/>. Click *Add to Firefox* there.
 
-If the search finds nothing, or if you want to try a newer version, Firefox can load it for the current session only:
+To try a newer version before it is on addons.mozilla.org, Firefox can load it for the current session only:
 
 1. Download `portal-download-<version>.zip` from a [release](https://github.com/schlingensiepen/portal-download-extension/releases) and unpack it.
 2. Open `about:debugging#/runtime/this-firefox`.
 3. Click *Load Temporary Add-on…* and choose the file `manifest.json` in the unpacked folder.
 
-Firefox removes a temporary add-on again when it restarts. Its local store may be gone then. Keep your jobs on a service, or export them first (see [Back up and move jobs](#back-up-and-move-jobs)).
+Firefox removes a temporary add-on again when it restarts. If the version from addons.mozilla.org is installed, it is switched off meanwhile, comes back after the restart and keeps its stored data. If not, the temporary one's local store may be gone after the restart. Keep your jobs on a service, or export them first (see [Back up and move jobs](#back-up-and-move-jobs)).
 
 A release may also carry a signed file `portal-download-<version>.xpi`. To install it: download it, open `about:addons`, and in the gear menu choose *Install Add-on From File…*.
 
 ### Chrome and Edge
+
+**Why not from the Edge Add-ons store?** Microsoft's registration for new developers is broken at the moment. *Get started* for the Edge program leads back to the Partner Center's home page, and the registration form never appears. Many developers report the same ([#901](https://github.com/microsoft/MicrosoftEdge-Extensions/issues/901), [#905](https://github.com/microsoft/MicrosoftEdge-Extensions/issues/905), [#907](https://github.com/microsoft/MicrosoftEdge-Extensions/issues/907), [#908](https://github.com/microsoft/MicrosoftEdge-Extensions/issues/908), [Microsoft Q&A](https://learn.microsoft.com/en-us/answers/questions/6062521/microsoft-edge-program-get-started-redirects-to-pa)); Microsoft closed the reports without a fix and points to its Partner Center support. As soon as registration works, the extension goes there too.
 
 Load the extension from the ZIP file of a [release](https://github.com/schlingensiepen/portal-download-extension/releases):
 
@@ -82,12 +85,12 @@ The browser reminds you now and then that a developer extension is active. It ma
 The browser can load the source folder as it is. Nothing has to be built first.
 
 1. Get the source from the [project page](https://github.com/schlingensiepen/portal-download-extension): click *Code*, then *Download ZIP*, and unpack it; or clone the repository with git.
-2. **Firefox:** open `about:debugging#/runtime/this-firefox`, click *Load Temporary Add-on…* and choose the file `manifest.json` in the folder. Firefox removes it again when it restarts.
+2. **Firefox:** open `about:debugging#/runtime/this-firefox`, click *Load Temporary Add-on…* and choose the file `manifest.json` in the top folder of the source (where `README.md` is, too). Firefox removes it again when it restarts.
 3. **Chrome and Edge:** open `chrome://extensions` (Edge: `edge://extensions`), switch on *Developer mode*, click *Load unpacked* and choose the folder. The folder must stay where it is.
 
 ### The toolbar button
 
-The toolbar button opens the side panel (Firefox: the sidebar). In Chrome and Edge, pin it first: click the puzzle piece in the toolbar, then the pin beside *Portal-Download*.
+The toolbar button opens the side panel (Firefox: the sidebar). In Chrome and Edge, pin it first: click the puzzle piece in the toolbar, then the pin beside *Portal-Download*. In Firefox it starts in the Extensions menu: click the puzzle piece, then the gear beside *Portal-Download* and *Pin to Toolbar*.
 
 ### Permissions the browser asks for later
 
@@ -107,7 +110,7 @@ The browser may word one permission as *read your browsing history*. That is its
 
 Your backends and jobs stay.
 
-The extension and a service must speak the same version of the interface. Extension 1.1 speaks interface version 0.8 and works with services of version 0.8 and 0.9. If the versions ever differ, the panel says so: see [section 10](#10-troubleshooting-and-faq).
+The extension and a service must speak the same version of the interface. If the versions ever differ, the panel says so; then the extension or the service needs an update. See [section 10](#10-troubleshooting-and-faq).
 
 ### Removing
 
@@ -115,7 +118,7 @@ The extension and a service must speak the same version of the interface. Extens
 2. Export the jobs of the local store, if you want to keep them.
 3. Remove the extension on the browser's extension page.
 
-Removing the extension deletes everything it kept in this browser.
+Removing the extension deletes everything it kept in this browser. If you skipped step 1, revoke the device in the service's web application under **My devices**.
 
 ## 4. First steps
 
@@ -148,7 +151,7 @@ Under **⚙** of *This browser* you find *Export the jobs*, *Read a file in*, *C
 
 Somebody who runs a Portal-Download service gives you an invitation link.
 
-1. **Make your computer trust the service's certificate first.** Follow the [certificate instructions](https://github.com/schlingensiepen/portal-download/blob/main/docs/install.md#certificates) of the service. Chrome and Edge do not count a certificate that was only accepted on a warning page.
+1. **Make your computer trust the service's certificate first.** Follow the [certificate instructions](https://github.com/schlingensiepen/portal-download/blob/main/docs/install.md#certificates) of the service. Chrome and Edge do not count a certificate that was only accepted on a warning page. If you do not know how, ask the person who runs the service; they give you the certificate file and the steps.
 2. Open the invitation link in a tab. The page *Accept the invitation* appears. Leave it as it is; you need not accept anything on that page.
 3. Click **+** in the panel, then *Take the invitation from the current tab*.
 4. The browser asks whether the extension may access the service's address. Allow it.
@@ -201,7 +204,7 @@ The password has 8 to 200 characters: letters A to Z and a to z, digits, punctua
 4. For the jobs of the third group, choose per field between *Here* and *In the file*. The newer side is chosen for you; for a due date, the nearer one.
 5. Click *Read in*.
 
-No run is lost. Reading in copies. To move jobs, read them in on the other backend and then delete them where they were.
+No run is lost. Reading in copies. To move jobs, read them in on the other backend and then delete them where they were. If you later read in a file that still holds a job you deleted here, the preview says *Deleted here on …* and leaves it out, unless you choose *bring it back*.
 
 ## 5. Daily use
 
@@ -238,7 +241,7 @@ Downloading documents does not close a run. You always close it yourself.
 
 ### Changing and deleting a job
 
-*Edit* and *Delete* under a job change or remove it.
+*Edit* and *Delete* under a job change or remove it. *Edit* also has the *Next due date*: that is where you move a due date. *Delete* then reads *Really?*; click it again within four seconds.
 
 ## 6. Finding and downloading documents in a portal
 
@@ -284,7 +287,7 @@ Some entries are listed without a tick, with a note:
 - **Documents downloaded from this job before**, with their date: *Downloaded on …*. Tick one to download it again.
 - **Doubtful ones:** *Not ticked: it may not be a download. Tick it if it is.* An entry is doubtful when one of these holds:
   - The button sends a form.
-  - Its words also name an action, such as *Save as PDF*, *Send* or *Order confirmation*.
+  - Its words also name an action, such as *Save as PDF*, *Send* or *Pay now*.
   - Its address path holds the word `archive`, `share`, `send`, `pay` or `sign`.
   - It shows an icon of an action, such as a bin, a pencil or a disk.
   - It only says *PDF*, *DOC*, *XLS*, *ZIP* or *Export*.
@@ -310,7 +313,7 @@ In Chrome and Edge, all documents land in that folder. Firefox differs; see belo
 
 ### What the extension remembers
 
-It remembers which documents were downloaded, per job, or per site for pages without a job. This is kept in this browser only, as checksums that name no address and no document. *Forget which documents were downloaded* at the end of the list clears it for the job.
+It remembers which documents were downloaded, per job, or per site for pages without a job. This is kept in this browser only, as checksums that name no address and no document. *Forget which documents were downloaded* at the end of the list clears it for the job. The button shows only when the list holds a document downloaded before.
 
 ### Links and buttons
 
@@ -324,7 +327,7 @@ Firefox lets an extension choose the folder and the name only for a download the
 - **Buttons:** the document lands in the download folder itself, not in the *Portal-Download* subfolder, under the name Firefox gives it.
 - **Links whose address ends in a file name,** such as `…/invoice-march.pdf`: into the subfolder, under that name.
 - **Links without a file name in the address,** such as `…/documentDownload?documentId=…` or `download.php?id=…`, on the portal's own site: the extension fetches the document itself, with your normal login cookies of the portal, and saves it into the subfolder under the name the portal gives. If the portal gives no name, the end of the address serves.
-- **If that does not work,** Firefox downloads the link. That happens when the portal refuses the extension's request, the address leads to another site, or the file is larger than 200 MB. It also happens for a link to another site. The file is then named after the end of its address. Without a file ending there, it lands in the download folder itself, under a name such as `documentDownload`, without an ending. Give it the ending yourself: if it is a PDF, rename it to `documentDownload.pdf`.
+- **If that does not work,** Firefox downloads the link. That happens when the portal refuses the extension's request, the portal redirects it to another site, or the file is larger than 200 MB. It also happens when the link itself points to another site. The file is then named after the end of its address. Without a file ending there, it lands in the download folder itself, under a name such as `documentDownload`, without an ending. Give it the ending yourself: if it is a PDF, rename it to `documentDownload.pdf`.
 - **In a container tab,** links are not downloaded. The panel says why. Buttons are clicked in the page and work as usual; only a button that opens the document in a new tab without downloading it fails with the same message. Open the portal in a normal tab.
 - **In a private window,** Firefox saves links privately, named after the end of their address. The extension does not fetch them itself there. Buttons work as usual.
 
@@ -332,7 +335,7 @@ The panel says it in short above the list: *Links are normally saved into … in
 
 ### Private windows in Chrome and Edge
 
-In a private window (incognito, InPrivate), links are not downloaded, and the panel says why. Buttons are clicked in the page and work as usual; only a button that opens the document in a new tab without downloading it fails with the same message. Open the portal in a normal window.
+The extension runs in a private window (incognito, InPrivate) only if you switched on *Allow in Incognito* (Edge: *Allow in InPrivate*) on its details page (under `chrome://extensions`, *Details*). There, links are not downloaded, and the panel says why. Buttons are clicked in the page and work as usual; only a button that opens the document in a new tab without downloading it fails with the same message. Open the portal in a normal window.
 
 ## 7. A portal where it goes wrong
 
@@ -374,7 +377,7 @@ The extension can write the details for you. It watches you download one documen
 
 ### What is watched, and what the text holds
 
-- **Watched** are the tab that was active when you started, every frame in it, and the pages it loads. Also a tab opened from it within five seconds after a click; in Chrome that includes a tab you open yourself in that moment.
+- **Watched** are the tab that was active when you started, with every part of its page including embedded parts (frames), and the pages it loads. Also a tab opened from it within five seconds after a click; in Chrome that includes a tab you open yourself in that moment.
 - **Noted** are only your own clicks, nothing you type.
 - **For each click** the text says: what kind of element it was (a link, a button or another element), its words, a few yes-or-no marks such as "opens a new tab", and what the search made of it. Then what followed: a new page, a new tab, and a download as its kind and size only, such as *a PDF of 240 KB*.
 - **Nothing else is taken** from the element or the download: not its address, file name, id, class name or script text. Never the content of a text field, a password field or a text area, nor an entry you chose from a list.
@@ -396,7 +399,7 @@ The words are cut to 80 characters. The notes are kept in the panel's memory onl
 
 The form is called **Feedback on a portal**: <https://github.com/schlingensiepen/portal-download-extension/issues/new?template=portal-feedback.yml>
 
-Posting needs a GitHub account, and what you post is public. Do not include your name, customer or invoice numbers, addresses with session parameters, or screenshots with personal data.
+Posting needs a GitHub account, and what you post is public. Do not include your name, customer or invoice numbers, addresses with session parameters (long addresses with `?…=…` after the page name), or screenshots with personal data.
 
 | Field | What to enter |
 |---|---|
@@ -435,9 +438,9 @@ Everything that is not about one portal goes to the [discussions](https://github
 
 - The extension collects no data. It has no analytics, no telemetry, no advertising and no servers of its author.
 - Everything stays in your browser, or goes to a Portal-Download service that you, or the people you trust with it, run yourselves. The author never receives any of it.
-- With a local store, everything is encrypted with your passphrase. Without a local store, the access tokens of your services lie unencrypted in the browser's storage, as a browser keeps its cookies.
+- With a local store, your jobs, their logins and your services' access tokens are encrypted with your passphrase. Only your language choice and the checksums of downloaded documents are not encrypted; the checksums name no address and no document. Without a local store, the access tokens of your services lie unencrypted in the browser's storage, as a browser keeps its cookies.
 - On a service, the portal logins are kept in plain text. Every person of the circle sees them. If you do not want that, keep your jobs in the local store.
-- The extension reads a portal page only when you click *Find documents on this page* or *Start watching*. The page's content, the documents and the cookies go nowhere else.
+- The extension reads a portal page only when you click *Find documents on this page* or *Start watching*, and clicks buttons in it only when you click *Start downloading*. The page's content, the documents and the cookies go nowhere else.
 - In Firefox the extension fetches some documents itself (see section 6). That request goes to the portal only, with the cookies your browser sends the portal in a normal tab. The extension does not read them.
 - It writes a username or password to the clipboard only when you click *Copy*.
 - The feedback text of the observation mode is not sent. You decide whether to copy and post it.
@@ -459,8 +462,8 @@ Posting on GitHub needs a GitHub account, and what you post is public.
 
 ### The panel and the store
 
-**I cannot find the toolbar button (Chrome, Edge).**
-Click the puzzle piece in the toolbar, then the pin beside *Portal-Download*.
+**I cannot find the toolbar button.**
+Chrome and Edge: click the puzzle piece in the toolbar, then the pin beside *Portal-Download*. Firefox: click the puzzle piece, then the gear beside *Portal-Download* and *Pin to Toolbar*.
 
 **The panel says *Locked*.**
 The local store is locked after every start of the browser. Enter the passphrase and click *Unlock*.
@@ -490,7 +493,7 @@ The panel says why: *No login stored.* means the job has none; add it with *Edit
 That is the browser's general text for one permission. The extension follows only the address and title of the tab you are looking at, while the panel is open, in memory. It reads no browsing history.
 
 **Can I change the language?**
-Yes, with the language menu at the foot of the panel. Changing it reloads the panel; what you typed is lost. Messages that come from a service are in English.
+Yes, with the language menu at the foot of the panel. Changing it reloads the panel. If you have typed something, the panel asks first, because it would be lost. Messages that come from a service are in English.
 
 ### Services
 
@@ -507,7 +510,7 @@ You declined the browser's question. Click *Take the invitation from the current
 Remove the service under **⚙** and add it again with a new link.
 
 **The panel says the service speaks another version of the interface.**
-The extension and the service must speak the same version. Extension 1.1 speaks interface version 0.8, as services of version 0.8 and 0.9 do. The panel names both. You still see the jobs of that service, but you cannot change them, close runs or read files in. Update the side that is older.
+The extension and the service must speak the same version. The panel names both versions. You still see the jobs of that service, but you cannot change them, close runs or read files in. Update the side that is older.
 
 ### Finding documents
 
@@ -583,7 +586,7 @@ That is on purpose. The text is always in English.
 
 **Safari.** There is no version for Safari. Firefox and Chrome run on Apple devices.
 
-**Edge.** There is no listing on Edge Add-ons yet. Edge loads the ZIP file from the releases, as Chrome does.
+**Edge.** There is no listing on Edge Add-ons yet, because Microsoft's registration is broken (see [Chrome and Edge](#chrome-and-edge)). Edge loads the ZIP file from the releases, as Chrome does.
 
 ## Taking part
 

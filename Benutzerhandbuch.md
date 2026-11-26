@@ -14,7 +14,8 @@ Dieses Handbuch beschreibt Version 1.1.0 der Browser-Erweiterung. English: [[Use
 8. [Datenschutz in Kürze](#8-datenschutz-in-kürze)
 9. [Mithelfen](#9-mithelfen)
 10. [Fehlersuche und Fragen](#10-fehlersuche-und-fragen)
-11. [Mitmachen](#mitmachen)
+
+[Mitmachen](#mitmachen)
 
 ## 1. Warum es das gibt
 
@@ -33,7 +34,7 @@ Die Erweiterung zeigt Deine fälligen Portal-Downloads in einer Liste im Seitenp
 - Die Erweiterung findet die Dokumente in der Portalseite und lädt sie nacheinander herunter.
 - Du schließt den Lauf ab: Er hat geklappt oder nicht. Daraus ergibt sich die nächste Fälligkeit.
 
-Sie meldet Dich nie selbst an und füllt nie ein Formular aus. Sie arbeitet nur, wenn Du klickst.
+Sie meldet Dich nie an und tippt nie für Dich; in der Portalseite klickt sie nur die Download-Knöpfe, die Du angehakt hast. Sie arbeitet nur, wenn Du klickst.
 
 Drei Wörter kommen immer wieder vor:
 
@@ -53,19 +54,21 @@ Die Erweiterung ist für Chrome und Edge ab Version 121 und für Firefox ab Vers
 
 ### Firefox
 
-Installiere sie von [addons.mozilla.org](https://addons.mozilla.org/). Suche dort nach *Portal-Download*. Sie erscheint dort, sobald Mozilla sie geprüft hat.
+Installiere sie von ihrer Seite auf addons.mozilla.org: <https://addons.mozilla.org/firefox/addon/0ddcaa2ae78346fdb5cc/>. Klicke dort auf *Zu Firefox hinzufügen*.
 
-Findet die Suche nichts, oder willst Du eine neuere Version ausprobieren, kann Firefox sie nur für die laufende Sitzung laden:
+Willst Du eine neuere Version ausprobieren, bevor sie auf addons.mozilla.org ist, kann Firefox sie nur für die laufende Sitzung laden:
 
 1. Lade `portal-download-<version>.zip` aus einem [Release](https://github.com/schlingensiepen/portal-download-extension/releases) herunter und entpacke die Datei.
 2. Öffne `about:debugging#/runtime/this-firefox`.
 3. Klicke auf *Temporäres Add-on laden…* und wähle die Datei `manifest.json` im entpackten Ordner.
 
-Firefox entfernt ein temporäres Add-on beim Neustart wieder. Sein lokaler Speicher ist dann vielleicht weg. Halte Deine Vorgänge auf einem Dienst, oder exportiere sie vorher (siehe [Vorgänge sichern und umziehen](#vorgänge-sichern-und-umziehen)).
+Firefox entfernt ein temporäres Add-on beim Neustart wieder. Ist die Version von addons.mozilla.org installiert, ist sie so lange ausgeschaltet, kommt nach dem Neustart zurück und behält ihre Daten. Wenn nicht, ist der lokale Speicher des temporären Add-ons nach dem Neustart vielleicht weg. Halte Deine Vorgänge auf einem Dienst, oder exportiere sie vorher (siehe [Vorgänge sichern und umziehen](#vorgänge-sichern-und-umziehen)).
 
 Ein Release kann auch eine signierte Datei `portal-download-<version>.xpi` enthalten. So installierst Du sie: herunterladen, `about:addons` öffnen und im Zahnrad-Menü *Add-on aus Datei installieren…* wählen.
 
 ### Chrome und Edge
+
+**Warum nicht aus dem Edge-Add-ons-Store?** Bei Microsoft kann man sich als neuer Entwickler gerade nicht registrieren. *Get started* für das Edge-Programm führt zurück auf die Startseite des Partner Centers, das Anmeldeformular erscheint nie. Viele Entwickler melden dasselbe ([#901](https://github.com/microsoft/MicrosoftEdge-Extensions/issues/901), [#905](https://github.com/microsoft/MicrosoftEdge-Extensions/issues/905), [#907](https://github.com/microsoft/MicrosoftEdge-Extensions/issues/907), [#908](https://github.com/microsoft/MicrosoftEdge-Extensions/issues/908), [Microsoft Q&A](https://learn.microsoft.com/en-us/answers/questions/6062521/microsoft-edge-program-get-started-redirects-to-pa)); Microsoft hat die Meldungen ohne Lösung geschlossen und verweist auf seinen Partner-Center-Support. Sobald die Registrierung geht, kommt die Erweiterung auch dorthin.
 
 Lade die Erweiterung aus der ZIP-Datei eines [Release](https://github.com/schlingensiepen/portal-download-extension/releases):
 
@@ -82,12 +85,12 @@ Der Browser erinnert ab und zu daran, dass eine Entwickler-Erweiterung aktiv ist
 Der Browser kann den Quelltext-Ordner laden, wie er ist. Es muss vorher nichts gebaut werden.
 
 1. Hol Dir den Quelltext von der [Projektseite](https://github.com/schlingensiepen/portal-download-extension): Klicke auf *Code*, dann auf *Download ZIP*, und entpacke die Datei; oder klone das Repository mit git.
-2. **Firefox:** Öffne `about:debugging#/runtime/this-firefox`, klicke auf *Temporäres Add-on laden…* und wähle die Datei `manifest.json` im Ordner. Firefox entfernt es beim Neustart wieder.
+2. **Firefox:** Öffne `about:debugging#/runtime/this-firefox`, klicke auf *Temporäres Add-on laden…* und wähle die Datei `manifest.json` im obersten Ordner des Quelltexts (wo auch `README.md` liegt). Firefox entfernt es beim Neustart wieder.
 3. **Chrome und Edge:** Öffne `chrome://extensions` (Edge: `edge://extensions`), schalte den *Entwicklermodus* ein, klicke auf *Entpackte Erweiterung laden* und wähle den Ordner. Der Ordner muss bleiben, wo er ist.
 
 ### Der Knopf in der Symbolleiste
 
-Der Knopf in der Symbolleiste öffnet das Seitenpanel (Firefox: die Seitenleiste). In Chrome und Edge heftest Du ihn zuerst an: Klicke auf das Puzzleteil in der Symbolleiste, dann auf die Stecknadel neben *Portal-Download*.
+Der Knopf in der Symbolleiste öffnet das Seitenpanel (Firefox: die Seitenleiste). In Chrome und Edge heftest Du ihn zuerst an: Klicke auf das Puzzleteil in der Symbolleiste, dann auf die Stecknadel neben *Portal-Download*. In Firefox steckt er zuerst im Menü *Erweiterungen*: Klicke auf das Puzzleteil, dann auf das Zahnrad neben *Portal-Download* und *An Symbolleiste anheften*.
 
 ### Berechtigungen, nach denen der Browser später fragt
 
@@ -107,7 +110,7 @@ Der Browser nennt eine Berechtigung vielleicht *Browserverlauf lesen* oder ähnl
 
 Deine Backends und Vorgänge bleiben.
 
-Erweiterung und Dienst müssen dieselbe Version der Schnittstelle sprechen. Die Erweiterung 1.1 spricht die Schnittstellen-Version 0.8 und arbeitet mit Diensten der Versionen 0.8 und 0.9. Weichen die Versionen einmal ab, sagt das Panel es: siehe [Abschnitt 10](#10-fehlersuche-und-fragen).
+Erweiterung und Dienst müssen dieselbe Version der Schnittstelle sprechen. Weichen die Versionen einmal ab, sagt das Panel es; dann braucht die Erweiterung oder der Dienst ein Update. Siehe [Abschnitt 10](#10-fehlersuche-und-fragen).
 
 ### Entfernen
 
@@ -115,7 +118,7 @@ Erweiterung und Dienst müssen dieselbe Version der Schnittstelle sprechen. Die 
 2. Exportiere die Vorgänge des lokalen Speichers, wenn Du sie behalten willst.
 3. Entferne die Erweiterung auf der Erweiterungsseite des Browsers.
 
-Wer die Erweiterung entfernt, löscht alles, was sie in diesem Browser gespeichert hat.
+Wer die Erweiterung entfernt, löscht alles, was sie in diesem Browser gespeichert hat. Hast Du Schritt 1 ausgelassen, widerrufe das Gerät in der Web-App des Dienstes unter **Meine Geräte**.
 
 ## 4. Erste Schritte
 
@@ -148,8 +151,8 @@ Unter **⚙** von *Dieser Browser* findest Du *Vorgänge exportieren*, *Datei ei
 
 Wer einen Portal-Download-Dienst betreibt, gibt Dir einen Einladungslink.
 
-1. **Sorge zuerst dafür, dass Dein Computer dem Zertifikat des Dienstes vertraut.** Folge der [Anleitung zu Zertifikaten](https://github.com/schlingensiepen/portal-download/blob/main/docs/install.md#certificates) des Dienstes (auf Englisch). Chrome und Edge zählen ein Zertifikat nicht, das nur auf einer Warnseite angenommen wurde.
-2. Öffne den Einladungslink in einem Tab. Die Seite zum Annehmen der Einladung erscheint. Lass sie, wie sie ist; Du musst dort nichts annehmen.
+1. **Sorge zuerst dafür, dass Dein Computer dem Zertifikat des Dienstes vertraut.** Folge der [Anleitung zu Zertifikaten](https://github.com/schlingensiepen/portal-download/blob/main/docs/install.md#certificates) des Dienstes (auf Englisch). Chrome und Edge zählen ein Zertifikat nicht, das nur auf einer Warnseite angenommen wurde. Weißt Du nicht, wie das geht, frag die Person, die den Dienst betreibt; sie gibt Dir die Zertifikatsdatei und die Schritte.
+2. Öffne den Einladungslink in einem Tab. Die Seite *Einladung annehmen* erscheint. Lass sie, wie sie ist; Du musst dort nichts annehmen.
 3. Klicke im Panel auf **+**, dann auf *Einladung aus dem aktuellen Tab übernehmen*.
 4. Der Browser fragt, ob die Erweiterung auf die Adresse des Dienstes zugreifen darf. Erlaube es.
 
@@ -201,7 +204,7 @@ Das Passwort hat 8 bis 200 Zeichen: Buchstaben A bis Z und a bis z, Ziffern, Sat
 4. Wähle bei den Vorgängen der dritten Gruppe je Feld zwischen *Hier* und *In der Datei*. Gewählt ist schon die neuere Seite, bei der Fälligkeit die nähere.
 5. Klicke auf *Einlesen*.
 
-Kein Lauf geht verloren. Einlesen kopiert. Um Vorgänge umzuziehen, lies sie im anderen Backend ein und lösche sie dann dort, wo sie waren.
+Kein Lauf geht verloren. Einlesen kopiert. Um Vorgänge umzuziehen, lies sie im anderen Backend ein und lösche sie dann dort, wo sie waren. Liest Du später eine Datei ein, die einen hier gelöschten Vorgang noch enthält, sagt die Vorschau *Hier gelöscht am …* und lässt ihn weg, außer Du wählst *zurückholen*.
 
 ## 5. Im Alltag
 
@@ -238,7 +241,7 @@ Das Herunterladen von Dokumenten schließt keinen Lauf ab. Das tust immer Du sel
 
 ### Einen Vorgang ändern oder löschen
 
-*Bearbeiten* und *Löschen* unter einem Vorgang ändern oder entfernen ihn.
+*Bearbeiten* und *Löschen* unter einem Vorgang ändern oder entfernen ihn. *Bearbeiten* hat auch die *Nächste Fälligkeit*: Dort verschiebst Du einen Termin. *Löschen* zeigt dann *Wirklich?*; klicke innerhalb von vier Sekunden noch einmal.
 
 ## 6. Dokumente in einem Portal finden und herunterladen
 
@@ -284,7 +287,7 @@ Manche Einträge stehen ohne Haken in der Liste, mit einem Hinweis:
 - **Dokumente, die aus diesem Vorgang schon geladen wurden**, mit Datum: *Geladen am …*. Hake eines an, um es noch einmal zu laden.
 - **Zweifelhafte:** *Nicht angehakt: vielleicht kein Download. Hake es an, wenn doch.* Ein Eintrag ist zweifelhaft, wenn eines davon zutrifft:
   - Der Knopf sendet ein Formular ab.
-  - Seine Worte nennen auch eine Handlung, etwa *Als PDF speichern*, *Senden* oder *Bestellbestätigung*.
+  - Seine Worte nennen auch eine Handlung, etwa *Als PDF speichern*, *Senden* oder *Jetzt bezahlen*.
   - Der Pfad seiner Adresse enthält das Wort `archive`, `share`, `send`, `pay` oder `sign`.
   - Er zeigt das Symbol einer Handlung, etwa einen Papierkorb, einen Stift oder eine Diskette.
   - Er sagt nur *PDF*, *DOC*, *XLS*, *ZIP* oder *Export*.
@@ -310,7 +313,7 @@ In Chrome und Edge landen alle Dokumente in diesem Ordner. Firefox weicht ab; si
 
 ### Was sich die Erweiterung merkt
 
-Sie merkt sich, welche Dokumente geladen wurden, je Vorgang, oder je Website für Seiten ohne Vorgang. Das liegt nur in diesem Browser, als Prüfsummen, die keine Adresse und kein Dokument nennen. *Vergessen, welche Dokumente geladen wurden* am Ende der Liste löscht das für den Vorgang.
+Sie merkt sich, welche Dokumente geladen wurden, je Vorgang, oder je Website für Seiten ohne Vorgang. Das liegt nur in diesem Browser, als Prüfsummen, die keine Adresse und kein Dokument nennen. *Vergessen, welche Dokumente geladen wurden* am Ende der Liste löscht das für den Vorgang. Der Knopf erscheint nur, wenn die Liste ein schon geladenes Dokument enthält.
 
 ### Links und Knöpfe
 
@@ -324,7 +327,7 @@ Firefox lässt eine Erweiterung Ordner und Namen nur bei einem Download wählen,
 - **Knöpfe:** Das Dokument landet direkt im Download-Ordner, nicht im Unterordner *Portal-Download*, unter dem Namen, den Firefox ihm gibt.
 - **Links, deren Adresse auf einen Dateinamen endet,** etwa `…/rechnung-maerz.pdf`: in den Unterordner, unter diesem Namen.
 - **Links ohne Dateinamen in der Adresse,** etwa `…/documentDownload?documentId=…` oder `download.php?id=…`, auf der Website des Portals: Die Erweiterung holt das Dokument selbst, mit Deinen normalen Anmelde-Cookies des Portals, und speichert es im Unterordner unter dem Namen, den das Portal vergibt. Vergibt das Portal keinen Namen, dient das Ende der Adresse.
-- **Klappt das nicht,** lädt Firefox den Link herunter. Das geschieht, wenn das Portal die Anfrage der Erweiterung ablehnt, die Adresse zu einer anderen Website führt oder die Datei größer als 200 MB ist. Es geschieht auch bei einem Link zu einer anderen Website. Die Datei heißt dann nach dem Ende ihrer Adresse. Steht dort keine Dateiendung, landet sie direkt im Download-Ordner, unter einem Namen wie `documentDownload`, ohne Endung. Gib ihr die Endung selbst: Ist es ein PDF, benenne sie in `documentDownload.pdf` um.
+- **Klappt das nicht,** lädt Firefox den Link herunter. Das geschieht, wenn das Portal die Anfrage der Erweiterung ablehnt, das Portal sie auf eine andere Website umleitet oder die Datei größer als 200 MB ist. Es geschieht auch, wenn der Link selbst auf eine andere Website zeigt. Die Datei heißt dann nach dem Ende ihrer Adresse. Steht dort keine Dateiendung, landet sie direkt im Download-Ordner, unter einem Namen wie `documentDownload`, ohne Endung. Gib ihr die Endung selbst: Ist es ein PDF, benenne sie in `documentDownload.pdf` um.
 - **In einem Container-Tab** werden Links nicht heruntergeladen. Das Panel sagt, warum. Knöpfe werden in der Seite geklickt und funktionieren wie sonst; nur ein Knopf, der das Dokument in einem neuen Tab öffnet, ohne es herunterzuladen, scheitert mit derselben Meldung. Öffne das Portal in einem normalen Tab.
 - **In einem privaten Fenster** speichert Firefox Links privat, benannt nach dem Ende ihrer Adresse. Die Erweiterung holt sie dort nicht selbst. Knöpfe funktionieren wie sonst.
 
@@ -332,7 +335,7 @@ Das Panel sagt es über der Liste kurz so: *Links landen in der Regel in … in 
 
 ### Private Fenster in Chrome und Edge
 
-In einem privaten Fenster (Inkognito, InPrivate) werden Links nicht heruntergeladen, und das Panel sagt, warum. Knöpfe werden in der Seite geklickt und funktionieren wie sonst; nur ein Knopf, der das Dokument in einem neuen Tab öffnet, ohne es herunterzuladen, scheitert mit derselben Meldung. Öffne das Portal in einem normalen Fenster.
+In einem privaten Fenster (Inkognito, InPrivate) läuft die Erweiterung nur, wenn Du auf ihrer Detailseite (unter `chrome://extensions`, *Details*) *Im Inkognitomodus zulassen* (Edge: *Im InPrivate-Modus zulassen*) eingeschaltet hast. Dort werden Links nicht heruntergeladen, und das Panel sagt, warum. Knöpfe werden in der Seite geklickt und funktionieren wie sonst; nur ein Knopf, der das Dokument in einem neuen Tab öffnet, ohne es herunterzuladen, scheitert mit derselben Meldung. Öffne das Portal in einem normalen Fenster.
 
 ## 7. Ein Portal, bei dem es hakt
 
@@ -374,10 +377,10 @@ Die Erweiterung kann die Einzelheiten für Dich aufschreiben. Sie schaut Dir zu,
 
 ### Was beobachtet wird und was im Text steht
 
-- **Beobachtet** werden der Tab, der beim Start aktiv war, jeder Frame darin und die Seiten, die er lädt. Außerdem ein Tab, der innerhalb von fünf Sekunden nach einem Klick aus ihm geöffnet wird; in Chrome auch einer, den Du in diesem Moment selbst öffnest.
+- **Beobachtet** werden der Tab, der beim Start aktiv war, mit jedem Teil seiner Seite einschließlich eingebetteter Teile (Frames), und die Seiten, die er lädt. Außerdem ein Tab, der innerhalb von fünf Sekunden nach einem Klick aus ihm geöffnet wird; in Chrome auch einer, den Du in diesem Moment selbst öffnest.
 - **Notiert** werden nur Deine eigenen Klicks, nichts, was Du tippst.
 - **Zu jedem Klick** sagt der Text: welche Art Element es war (ein Link, ein Knopf oder ein anderes Element), seine Worte, einige Ja-Nein-Merkmale wie „öffnet einen neuen Tab“ und was die Suche daraus gemacht hat. Danach, was folgte: eine neue Seite, ein neuer Tab und ein Download, nur mit Art und Größe, etwa *a PDF of 240 KB*.
-- **Sonst wird nichts übernommen** vom Element oder vom Download: nicht seine Adresse, sein Dateiname, seine id, seine Klassennamen oder sein Skripttext. Nie der Inhalt eines Textfelds oder Passwortfelds, und kein Eintrag, den Du aus einer Liste gewählt hast.
+- **Sonst wird nichts übernommen** vom Element oder vom Download: nicht seine Adresse, sein Dateiname, seine id, seine Klassennamen oder sein Skripttext. Nie der Inhalt eines Textfelds, eines Passwortfelds oder eines mehrzeiligen Textfelds, und kein Eintrag, den Du aus einer Liste gewählt hast.
 
 Die Worte sind das, was auf dem Link oder Knopf steht. Dort kann ein Dateiname oder ein Name stehen, wenn das Portal einen auf den Link schreibt. In den Worten:
 
@@ -396,7 +399,7 @@ Die Worte werden auf 80 Zeichen gekürzt. Die Notizen liegen nur im Arbeitsspeic
 
 Das Formular heißt **Feedback on a portal** und ist auf Englisch: <https://github.com/schlingensiepen/portal-download-extension/issues/new?template=portal-feedback.yml>
 
-Zum Veröffentlichen brauchst Du ein GitHub-Konto, und was Du veröffentlichst, ist öffentlich. Schreib nichts hinein, was Dich erkennbar macht: keinen Namen, keine Kunden- oder Rechnungsnummern, keine Adressen mit Sitzungsparametern, keine Screenshots mit persönlichen Daten.
+Zum Veröffentlichen brauchst Du ein GitHub-Konto, und was Du veröffentlichst, ist öffentlich. Schreib nichts hinein, was Dich erkennbar macht: keinen Namen, keine Kunden- oder Rechnungsnummern, keine Adressen mit Sitzungsparametern (lange Adressen mit `?…=…` hinter dem Seitennamen), keine Screenshots mit persönlichen Daten.
 
 | Feld | Was hineingehört |
 |---|---|
@@ -435,9 +438,9 @@ Alles, was nicht ein einzelnes Portal betrifft, gehört in die [Diskussionen](ht
 
 - Die Erweiterung erhebt keine Daten. Es gibt keine Analyse, keine Telemetrie, keine Werbung und keine Server des Autors.
 - Alles bleibt in Deinem Browser oder geht an einen Portal-Download-Dienst, den Du selbst betreibst oder die Menschen, denen Du ihn anvertraust. Der Autor erhält nichts davon.
-- Mit lokalem Speicher ist alles mit Deiner Passphrase verschlüsselt. Ohne lokalen Speicher liegen die Zugangstoken Deiner Dienste unverschlüsselt im Speicher des Browsers, so wie ein Browser seine Cookies aufbewahrt.
+- Mit lokalem Speicher sind Deine Vorgänge, ihre Zugangsdaten und die Zugangstoken Deiner Dienste mit Deiner Passphrase verschlüsselt. Unverschlüsselt sind nur Deine Sprachwahl und die Prüfsummen der geladenen Dokumente; sie nennen keine Adresse und kein Dokument. Ohne lokalen Speicher liegen die Zugangstoken Deiner Dienste unverschlüsselt im Speicher des Browsers, so wie ein Browser seine Cookies aufbewahrt.
 - Auf einem Dienst liegen die Portal-Zugangsdaten im Klartext. Jede Person des Kreises sieht sie. Wenn Du das nicht möchtest, behalte Deine Vorgänge im lokalen Speicher.
-- Die Erweiterung liest eine Portalseite nur, wenn Du auf *Dokumente auf dieser Seite finden* oder auf *Zuschauen beginnen* klickst. Seiteninhalt, Dokumente und Cookies gehen nirgendwo anders hin.
+- Die Erweiterung liest eine Portalseite nur, wenn Du auf *Dokumente auf dieser Seite finden* oder auf *Zuschauen beginnen* klickst, und klickt Knöpfe darin nur, wenn Du auf *Herunterladen starten* klickst. Seiteninhalt, Dokumente und Cookies gehen nirgendwo anders hin.
 - In Firefox holt die Erweiterung manche Dokumente selbst (siehe Abschnitt 6). Diese Anfrage geht nur an das Portal, mit den Cookies, die Dein Browser dem Portal in einem normalen Tab sendet. Die Erweiterung liest sie nicht.
 - Benutzername oder Passwort kommen nur auf Klick auf *Kopieren* in die Zwischenablage.
 - Der Rückmeldetext aus dem Zuschauen wird nicht gesendet. Du entscheidest, ob Du ihn kopierst und veröffentlichst.
@@ -459,8 +462,8 @@ Zum Veröffentlichen auf GitHub brauchst Du ein GitHub-Konto, und was Du veröff
 
 ### Das Panel und der Speicher
 
-**Ich finde den Knopf in der Symbolleiste nicht (Chrome, Edge).**
-Klicke auf das Puzzleteil in der Symbolleiste, dann auf die Stecknadel neben *Portal-Download*.
+**Ich finde den Knopf in der Symbolleiste nicht.**
+Chrome und Edge: Klicke auf das Puzzleteil in der Symbolleiste, dann auf die Stecknadel neben *Portal-Download*. Firefox: Klicke auf das Puzzleteil, dann auf das Zahnrad neben *Portal-Download* und *An Symbolleiste anheften*.
 
 **Das Panel sagt *Gesperrt*.**
 Der lokale Speicher ist nach jedem Browserstart gesperrt. Gib die Passphrase ein und klicke auf *Entsperren*.
@@ -490,7 +493,7 @@ Das Panel sagt, warum: *Keine Zugangsdaten hinterlegt.* heißt, der Vorgang hat 
 Das ist der allgemeine Text des Browsers für eine Berechtigung. Die Erweiterung folgt nur der Adresse und dem Titel des Tabs, den Du gerade ansiehst, solange das Panel offen ist, im Arbeitsspeicher. Sie liest keinen Verlauf.
 
 **Kann ich die Sprache ändern?**
-Ja, mit dem Sprachmenü am Fuß des Panels. Das lädt das Panel neu; Eingaben gehen verloren. Meldungen, die von einem Dienst kommen, sind auf Englisch.
+Ja, mit dem Sprachmenü am Fuß des Panels. Das lädt das Panel neu. Hast Du etwas eingetippt, fragt das Panel vorher, weil es verloren ginge. Meldungen, die von einem Dienst kommen, sind auf Englisch.
 
 ### Dienste
 
@@ -507,7 +510,7 @@ Du hast die Frage des Browsers abgelehnt. Klicke noch einmal auf *Einladung aus 
 Entferne den Dienst unter **⚙** und füge ihn mit einem neuen Link wieder hinzu.
 
 **Das Panel sagt, der Dienst spreche eine andere Version der Schnittstelle.**
-Erweiterung und Dienst müssen dieselbe Version sprechen. Die Erweiterung 1.1 spricht die Schnittstellen-Version 0.8, wie Dienste der Versionen 0.8 und 0.9. Das Panel nennt beide. Du siehst die Vorgänge dieses Dienstes weiter, kannst sie aber nicht ändern, keine Läufe abschließen und keine Dateien einlesen. Aktualisiere die ältere Seite.
+Erweiterung und Dienst müssen dieselbe Version sprechen. Das Panel nennt beide Versionen. Du siehst die Vorgänge dieses Dienstes weiter, kannst sie aber nicht ändern, keine Läufe abschließen und keine Dateien einlesen. Aktualisiere die ältere Seite.
 
 ### Dokumente finden
 
@@ -583,7 +586,7 @@ Das ist Absicht. Der Text ist immer auf Englisch.
 
 **Safari.** Für Safari gibt es die Erweiterung nicht. Firefox und Chrome laufen auf Apple-Geräten.
 
-**Edge.** Bei Edge Add-ons gibt es noch keinen Eintrag. Edge lädt die ZIP-Datei aus den Releases wie Chrome.
+**Edge.** Bei Edge Add-ons gibt es noch keinen Eintrag, weil die Registrierung bei Microsoft gerade nicht geht (siehe [Chrome und Edge](#chrome-und-edge)). Edge lädt die ZIP-Datei aus den Releases wie Chrome.
 
 ## Mitmachen
 
