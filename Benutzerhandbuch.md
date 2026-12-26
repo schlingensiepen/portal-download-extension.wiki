@@ -151,7 +151,9 @@ Unter **⚙** von *Dieser Browser* findest Du *Vorgänge exportieren*, *Datei ei
 
 Wer einen Portal-Download-Dienst betreibt, gibt Dir einen Einladungslink.
 
-1. **Sorge zuerst dafür, dass Dein Computer dem Zertifikat des Dienstes vertraut.** Folge der [Anleitung zu Zertifikaten](https://github.com/schlingensiepen/portal-download/blob/main/docs/install.md#certificates) des Dienstes (auf Englisch). Chrome und Edge zählen ein Zertifikat nicht, das nur auf einer Warnseite angenommen wurde. Weißt Du nicht, wie das geht, frag die Person, die den Dienst betreibt; sie gibt Dir die Zertifikatsdatei und die Schritte.
+Wie man einen Dienst aufsetzt, Personen einlädt und ihn sichert, beschreibt das [Handbuch des Dienstes](https://github.com/schlingensiepen/portal-download/blob/main/docs/handbuch.md). Dort steht auch, dass alle Personen eines Dienstes dieselben Vorgänge und Zugangsdaten sehen.
+
+1. **Sorge zuerst dafür, dass Dein Computer dem Zertifikat des Dienstes vertraut.** Folge der Anleitung zu Zertifikaten im [Handbuch des Dienstes](https://github.com/schlingensiepen/portal-download/blob/main/docs/handbuch.md#3-das-zertifikat-einrichten). Chrome und Edge zählen ein Zertifikat nicht, das nur auf einer Warnseite angenommen wurde. Weißt Du nicht, wie das geht, frag die Person, die den Dienst betreibt; sie gibt Dir die Zertifikatsdatei und die Schritte.
 2. Öffne den Einladungslink in einem Tab. Die Seite *Einladung annehmen* erscheint. Lass sie, wie sie ist; Du musst dort nichts annehmen.
 3. Klicke im Panel auf **+**, dann auf *Einladung aus dem aktuellen Tab übernehmen*.
 4. Der Browser fragt, ob die Erweiterung auf die Adresse des Dienstes zugreifen darf. Erlaube es.
@@ -498,7 +500,7 @@ Ja, mit dem Sprachmenü am Fuß des Panels. Das lädt das Panel neu. Hast Du etw
 ### Dienste
 
 **„Der Dienst ist nicht erreichbar.“**
-Läuft der Dienst? Vertraut Dein Computer seinem Zertifikat? Chrome und Edge brauchen die Zertifizierungsstelle des Dienstes als vertrauenswürdige Stammzertifizierungsstelle. Siehe die [Anleitung zu Zertifikaten](https://github.com/schlingensiepen/portal-download/blob/main/docs/install.md#certificates) (auf Englisch).
+Läuft der Dienst? Vertraut Dein Computer seinem Zertifikat? Chrome und Edge brauchen die Zertifizierungsstelle des Dienstes als vertrauenswürdige Stammzertifizierungsstelle. Siehe die Anleitung zu Zertifikaten im [Handbuch des Dienstes](https://github.com/schlingensiepen/portal-download/blob/main/docs/handbuch.md#3-das-zertifikat-einrichten).
 
 **„Der aktuelle Tab zeigt keinen Einladungslink eines Portal-Download-Dienstes.“**
 Öffne den Einladungslink in einem Tab und lass diesen Tab angezeigt, während Du auf *Einladung aus dem aktuellen Tab übernehmen* klickst.
