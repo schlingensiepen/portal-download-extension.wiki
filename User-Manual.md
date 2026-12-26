@@ -151,6 +151,8 @@ Under **⚙** of *This browser* you find *Export the jobs*, *Read a file in*, *C
 
 Somebody who runs a Portal-Download service gives you an invitation link.
 
+How to set a service up, invite people and back it up is described in [the service's documentation](https://github.com/schlingensiepen/portal-download#documentation). It also says that everybody on a service sees the same jobs and logins. A [manual in German](https://github.com/schlingensiepen/portal-download/blob/main/docs/handbuch.md) covers the same ground.
+
 1. **Make your computer trust the service's certificate first.** Follow the [certificate instructions](https://github.com/schlingensiepen/portal-download/blob/main/docs/install.md#certificates) of the service. Chrome and Edge do not count a certificate that was only accepted on a warning page. If you do not know how, ask the person who runs the service; they give you the certificate file and the steps.
 2. Open the invitation link in a tab. The page *Accept the invitation* appears. Leave it as it is; you need not accept anything on that page.
 3. Click **+** in the panel, then *Take the invitation from the current tab*.
